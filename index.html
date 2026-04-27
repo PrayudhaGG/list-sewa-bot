@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Sewa Grup Premium | Daftar Harga & Animasi</title>
+    <title>Sewa Grup Premium | Bayar & Aktivasi QR</title>
     <!-- Google Fonts + Font Awesome -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -26,7 +26,7 @@
             overflow-x: hidden;
         }
 
-        /* bintang animasi latar belakang */
+        /* bintang animasi latar */
         .stars {
             position: fixed;
             top: 0;
@@ -47,7 +47,6 @@
             100% { opacity: 1; transform: scale(1.2);}
         }
 
-        /* container utama */
         .container {
             position: relative;
             z-index: 10;
@@ -56,7 +55,7 @@
             margin: 0 auto;
         }
 
-        /* header judul dengan glow */
+        /* header */
         .header {
             text-align: center;
             margin-bottom: 3rem;
@@ -70,7 +69,6 @@
             -webkit-background-clip: text;
             color: transparent;
             letter-spacing: -0.5px;
-            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
         }
         .header .badge {
             display: inline-block;
@@ -82,11 +80,6 @@
             font-weight: 500;
             color: #C4B5FD;
             border: 1px solid rgba(139,92,246,0.4);
-            font-size: 0.9rem;
-        }
-        .header .badge i {
-            margin-right: 6px;
-            color: #A855F7;
         }
 
         /* grid harga */
@@ -98,7 +91,7 @@
             margin-bottom: 3rem;
         }
 
-        /* kartu individual */
+        /* kartu */
         .price-card {
             background: rgba(18, 25, 45, 0.75);
             backdrop-filter: blur(12px);
@@ -123,7 +116,6 @@
             background: radial-gradient(circle at top left, rgba(168,85,247,0.15), transparent 70%);
             opacity: 0;
             transition: opacity 0.5s;
-            pointer-events: none;
         }
         .price-card:hover::before {
             opacity: 1;
@@ -133,19 +125,16 @@
             border-color: rgba(168,85,247,0.5);
             box-shadow: 0 30px 40px -12px rgba(0,0,0,0.5);
         }
-
-        /* icon animasi */
         .card-icon {
             font-size: 2.8rem;
             margin-bottom: 1rem;
             color: #A855F7;
-            transition: transform 0.2s ease;
+            transition: transform 0.2s;
         }
         .price-card:hover .card-icon {
             transform: scale(1.1) rotate(3deg);
             color: #D8B4FE;
         }
-
         .duration {
             font-size: 1.6rem;
             font-weight: 700;
@@ -192,10 +181,6 @@
             transition: all 0.25s;
             cursor: pointer;
         }
-        .btn-select i {
-            font-size: 0.8rem;
-            transition: transform 0.2s;
-        }
         .price-card:hover .btn-select {
             background: #A855F7;
             border-color: #A855F7;
@@ -205,8 +190,7 @@
         .price-card:hover .btn-select i {
             transform: translateX(4px);
         }
-
-        /* special card permanen */
+        /* kartu permanen */
         .card-permanent {
             background: linear-gradient(145deg, rgba(30, 20, 55, 0.9), rgba(20, 15, 45, 0.9));
             border: 1px solid #F59E0B;
@@ -216,13 +200,6 @@
             background: linear-gradient(120deg, #FFD966, #FFB347);
             background-clip: text;
             -webkit-background-clip: text;
-        }
-        .card-permanent .btn-select {
-            border-color: #F59E0B;
-        }
-        .card-permanent:hover .btn-select {
-            background: #F59E0B;
-            border-color: #F59E0B;
         }
         .badge-hot {
             position: absolute;
@@ -234,7 +211,6 @@
             padding: 4px 10px;
             border-radius: 40px;
             color: #000;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
             animation: pulse 1.5s infinite;
         }
         @keyframes pulse {
@@ -242,7 +218,99 @@
             100% { opacity: 1; transform: scale(1);}
         }
 
-        /* info kontak modern */
+        /* Modal QR Code */
+        .qr-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeInModal 0.3s ease;
+        }
+        .qr-modal.active {
+            display: flex;
+        }
+        .modal-content {
+            background: linear-gradient(145deg, #111827, #0F172A);
+            border-radius: 2rem;
+            max-width: 380px;
+            width: 90%;
+            padding: 1.8rem 1.5rem 2rem;
+            text-align: center;
+            border: 1px solid rgba(168,85,247,0.5);
+            box-shadow: 0 30px 40px rgba(0,0,0,0.5);
+            position: relative;
+            animation: zoomUp 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        @keyframes zoomUp {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        @keyframes fadeInModal {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .modal-content h3 {
+            font-size: 1.6rem;
+            color: #F3F4F6;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+        .modal-content .package-detail {
+            background: rgba(139,92,246,0.2);
+            padding: 0.5rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+            color: #C4B5FD;
+        }
+        .qr-image {
+            background: white;
+            padding: 16px;
+            border-radius: 28px;
+            margin: 1rem 0;
+            display: inline-block;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+        }
+        .qr-image img {
+            width: 220px;
+            height: 220px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+            border-radius: 16px;
+        }
+        .btn-close-modal {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid #A855F7;
+            padding: 0.7rem 1.5rem;
+            border-radius: 60px;
+            color: white;
+            font-weight: 600;
+            margin-top: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-close-modal:hover {
+            background: #A855F7;
+        }
+        .instruction-text {
+            font-size: 0.8rem;
+            color: #9CA3AF;
+            margin: 1rem 0 0;
+        }
+        .instruction-text i {
+            color: #F97316;
+        }
+
+        /* kontak */
         .contact-section {
             background: rgba(12, 18, 34, 0.7);
             backdrop-filter: blur(16px);
@@ -255,8 +323,6 @@
             align-items: center;
             gap: 1.5rem;
             border: 1px solid rgba(255,255,255,0.1);
-            transition: all 0.3s;
-            animation: fadeInUp 0.7s ease;
         }
         .contact-item {
             display: flex;
@@ -287,16 +353,13 @@
             font-weight: 700;
             font-size: 1rem;
             color: white;
-            word-break: break-all;
         }
         .contact-value a {
             color: white;
             text-decoration: none;
-            transition: color 0.2s;
         }
         .contact-value a:hover {
             color: #C084FC;
-            text-decoration: underline;
         }
         .copy-btn {
             background: none;
@@ -305,14 +368,11 @@
             margin-left: 8px;
             cursor: pointer;
             font-size: 0.9rem;
-            transition: 0.2s;
         }
         .copy-btn:hover {
             color: #E9D5FF;
             transform: scale(1.1);
         }
-
-        /* animasi notif toast */
         .toast-msg {
             position: fixed;
             bottom: 25px;
@@ -329,75 +389,10 @@
             transition: opacity 0.2s, transform 0.2s;
             pointer-events: none;
             border-left: 4px solid #A855F7;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-            font-size: 0.9rem;
         }
         .toast-msg.show {
             opacity: 1;
             transform: translateX(-50%) scale(1);
-        }
-
-        @keyframes fadeInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-35px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(40px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* responsive */
-        @media (max-width: 700px) {
-            .pricing-grid {
-                gap: 1rem;
-            }
-            .price-card {
-                width: 170px;
-                padding: 1.2rem 0.8rem;
-            }
-            .duration {
-                font-size: 1.3rem;
-            }
-            .price {
-                font-size: 1.8rem;
-            }
-            .contact-section {
-                flex-direction: column;
-                align-items: stretch;
-            }
-            .contact-item {
-                justify-content: flex-start;
-            }
-            .header h1 {
-                font-size: 2rem;
-            }
-        }
-        @media (max-width: 480px) {
-            .price-card {
-                width: 150px;
-            }
-            .duration {
-                font-size: 1.1rem;
-            }
-            .price {
-                font-size: 1.5rem;
-            }
-            .btn-select {
-                font-size: 0.7rem;
-                padding: 0.4rem 0.9rem;
-            }
         }
         footer {
             text-align: center;
@@ -405,21 +400,35 @@
             color: #4B5563;
             font-size: 0.7rem;
         }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-35px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        @media (max-width: 700px) {
+            .price-card { width: 170px; padding: 1.2rem 0.8rem; }
+            .duration { font-size: 1.3rem; }
+            .price { font-size: 1.8rem; }
+            .contact-section { flex-direction: column; }
+        }
+        @media (max-width: 480px) {
+            .price-card { width: 150px; }
+        }
     </style>
 </head>
 <body>
 <div class="stars" id="starsContainer"></div>
 <div class="container">
     <div class="header">
-        <h1><i class="fas fa-crown" style="font-size: 2rem; background: none; -webkit-background-clip: unset; color:#A855F7;"></i> Sewa Grup Premium</h1>
+        <h1><i class="fas fa-crown" style="font-size: 2rem; background: none; color:#A855F7;"></i> Sewa Grup Premium</h1>
         <div class="badge">
-            <i class="fas fa-bolt"></i> Aktif 24/7 | Support Fast Response
+            <i class="fas fa-bolt"></i> Aktif 24/7 | Pilih paket → Scan QR → Konfirmasi
         </div>
     </div>
 
     <div class="pricing-grid">
         <!-- 2 minggu -->
-        <div class="price-card" data-duration="2 Minggu" data-price="5000">
+        <div class="price-card" data-duration="2 Minggu" data-price="5000" data-price-num="5000">
             <div class="card-icon"><i class="fas fa-calendar-week"></i></div>
             <div class="duration">2 Minggu</div>
             <div class="price">Rp5.000 <small>/paket</small></div>
@@ -427,15 +436,15 @@
             <div class="btn-select">Pilih Paket <i class="fas fa-arrow-right"></i></div>
         </div>
         <!-- 1 bulan -->
-        <div class="price-card" data-duration="1 Bulan" data-price="10000">
+        <div class="price-card" data-duration="1 Bulan" data-price="10000" data-price-num="10000">
             <div class="card-icon"><i class="fas fa-moon"></i></div>
             <div class="duration">1 Bulan</div>
             <div class="price">Rp10.000 <small>/bulan</small></div>
             <div class="divider"></div>
             <div class="btn-select">Pilih Paket <i class="fas fa-arrow-right"></i></div>
         </div>
-        <!-- 1,2 bulan (1.2 bulan = 1 bulan 2 minggu? sesuai prompt 1,2 bulan artinya 1.2 bulan, tapi biasanya maksudnya 1.2 bulan? tapi biar jelas kita tulis "1,2 Bulan" dengan harga 15.000 -->
-        <div class="price-card" data-duration="1,2 Bulan" data-price="15000">
+        <!-- 1,2 Bulan -->
+        <div class="price-card" data-duration="1,2 Bulan" data-price="15000" data-price-num="15000">
             <div class="card-icon"><i class="fas fa-chart-line"></i></div>
             <div class="duration">1,2 Bulan</div>
             <div class="price">Rp15.000 <small>/spesial</small></div>
@@ -443,7 +452,7 @@
             <div class="btn-select">Pilih Paket <i class="fas fa-arrow-right"></i></div>
         </div>
         <!-- permanen -->
-        <div class="price-card card-permanent" data-duration="Permanen" data-price="20000">
+        <div class="price-card card-permanent" data-duration="Permanen" data-price="20000" data-price-num="20000">
             <div class="badge-hot"><i class="fas fa-fire"></i> BEST VALUE</div>
             <div class="card-icon"><i class="fas fa-infinity"></i></div>
             <div class="duration">Permanen</div>
@@ -476,14 +485,31 @@
         </div>
     </div>
     <footer>
-        <i class="fas fa-shield-alt"></i> Transaksi aman & terpercaya | Hubungi owner untuk aktivasi grup
+        <i class="fas fa-shield-alt"></i> Transaksi aman: Scan QR pembayaran, lalu kirim bukti ke admin via WhatsApp
     </footer>
+</div>
+
+<!-- Modal QR Code -->
+<div id="qrModal" class="qr-modal">
+    <div class="modal-content">
+        <i class="fas fa-qrcode" style="font-size: 2rem; color: #A855F7; margin-bottom: 8px;"></i>
+        <h3>Scan QR to Pay</h3>
+        <div id="modalPackageName" class="package-detail">Paket: -</div>
+        <div class="qr-image">
+            <img id="qrCodeImg" src="https://e.top4top.io/p_3769a1mza0.png" alt="QR Code Pembayaran">
+        </div>
+        <p style="color: #e2e8f0; font-size: 0.9rem; margin-top: 8px;">Nominal: <strong id="modalPrice">Rp0</strong></p>
+        <button class="btn-close-modal" id="closeModalBtn">Tutup & Hubungi Admin</button>
+        <div class="instruction-text">
+            <i class="fas fa-info-circle"></i> Setelah transfer, kirim bukti ke admin melalui WhatsApp untuk aktivasi grup.
+        </div>
+    </div>
 </div>
 
 <div id="toastMsg" class="toast-msg">✨ Tersalin ke clipboard!</div>
 
 <script>
-    // generate bintang animasi di background
+    // Bintang background
     function createStars() {
         const starsContainer = document.getElementById('starsContainer');
         const starCount = 180;
@@ -503,22 +529,21 @@
     }
     createStars();
 
-    // fungsi show toast notifikasi
+    // Toast notifikasi
     let toastTimeout;
     function showToast(message) {
         const toast = document.getElementById('toastMsg');
         if (toastTimeout) clearTimeout(toastTimeout);
-        toast.textContent = message || '✅ Tersalin ke clipboard!';
+        toast.textContent = message || '✅ Tersalin!';
         toast.classList.add('show');
         toastTimeout = setTimeout(() => {
             toast.classList.remove('show');
         }, 2000);
     }
 
-    // handle copy teks (generic)
-    function copyToClipboard(text, successMsg = "📋 Berhasil disalin!") {
+    // Copy ke clipboard
+    function copyToClipboard(text, successMsg) {
         if (!navigator.clipboard) {
-            // fallback
             const textarea = document.createElement('textarea');
             textarea.value = text;
             document.body.appendChild(textarea);
@@ -531,11 +556,11 @@
         navigator.clipboard.writeText(text).then(() => {
             showToast(successMsg);
         }).catch(() => {
-            showToast("Gagal menyalin, coba manual.");
+            showToast("Gagal menyalin.");
         });
     }
 
-    // event untuk tombol copy
+    // Tombol copy
     const copyBtns = document.querySelectorAll('.copy-btn');
     copyBtns.forEach(btn => {
         btn.addEventListener('click', (e) => {
@@ -551,53 +576,106 @@
         });
     });
 
-    // fungsi untuk mengirim pesan WhatsApp dengan paket terpilih (custom)
-    function sendWaOrder(duration, price) {
-        const ownerNumber = "6285643623053";  // tanpa + atau dengan kode negara
-        // format rapih
-        const message = `Halo Admin, saya tertarik untuk *Sewa Grup* dengan paket: ${duration} (Rp${price.toLocaleString('id-ID')}). Mohon info lebih lanjut untuk pembayaran dan aktivasi grup. Terima kasih.`;
-        const encodedMsg = encodeURIComponent(message);
-        const waLink = `https://wa.me/${ownerNumber}?text=${encodedMsg}`;
-        window.open(waLink, '_blank');
+    // Ambil elemen modal
+    const modal = document.getElementById('qrModal');
+    const modalPackageName = document.getElementById('modalPackageName');
+    const modalPriceSpan = document.getElementById('modalPrice');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const qrImage = document.getElementById('qrCodeImg');
+
+    // QR sudah menggunakan link permanen dari permintaan: https://e.top4top.io/p_3769a1mza0.png
+    // Pastikan gambar QR selalu muncul dengan gambar yang sama (statis)
+    qrImage.src = "https://e.top4top.io/p_3769a1mza0.png";
+    qrImage.alt = "QR Code Pembayaran";
+
+    // Fungsi untuk membuka modal dengan data paket yang dipilih
+    function showQrModal(duration, priceAmount) {
+        // Format harga dengan Rupiah
+        const formattedPrice = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(priceAmount);
+        modalPackageName.innerText = `Paket: ${duration}`;
+        modalPriceSpan.innerText = formattedPrice;
+        // Tampilkan modal
+        modal.classList.add('active');
+        // menyimpan data paket yang dipilih untuk keperluan setelah tutup / hubungi admin
+        modal.setAttribute('data-selected-duration', duration);
+        modal.setAttribute('data-selected-price', priceAmount);
     }
 
-    // handle klik pada kartu harga (baik tombol pilih paket atau seluruh kartu bisa)
+    // Menutup modal & langsung menawarkan chat admin dengan bukti transfer (opsional)
+    function closeModalAndChatAdmin() {
+        modal.classList.remove('active');
+        const duration = modal.getAttribute('data-selected-duration') || "Paket";
+        const price = parseInt(modal.getAttribute('data-selected-price'), 10) || 0;
+        if (duration && price) {
+            // Kirim pesan WhatsApp ke admin: memberitahu bahwa sudah transfer beserta bukti (panduan)
+            const ownerNumber = "6285643623053";
+            const message = `Halo Admin, saya sudah melakukan pembayaran untuk paket *${duration}* sebesar Rp${price.toLocaleString('id-ID')}. Berikut bukti transfer saya (saya lampirkan setelah chat). Mohon segera aktivasi grup premium. Terima kasih.`;
+            const encodedMsg = encodeURIComponent(message);
+            const waLink = `https://wa.me/${ownerNumber}?text=${encodedMsg}`;
+            window.open(waLink, '_blank');
+        } else {
+            // fallback
+            window.open('https://wa.me/6285643623053?text=Halo%20Admin%2C%20saya%20sudah%20transfer%20untuk%20sewa%20grup.%20Ini%20bukti%20transfernya.', '_blank');
+        }
+    }
+
+    // Tombol "Tutup & Hubungi Admin"
+    closeModalBtn.addEventListener('click', () => {
+        closeModalAndChatAdmin();
+    });
+
+    // Juga klik overlay (background) boleh menutup tanpa chat? Tidak, lebih baik user mengirim bukti, tapi kita tetapkan jika klik luar modal tidak apa2, namun kita gunakan prevent agar tidak membingungkan. Tapi sesuai permintaan "ntar kalo dah tf langsung chat admin sekalian bukti tf" modal berisi QR, setelah itu jika sudah transfer, user klik tutup & hubungi admin.
+    // Agar user tidak bingung, jika klik di luar modal, tidak menutup? Biar konsisten, hanya tombol yang bisa menutup.
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            // Klik area gelap: tidak langsung nutup, kasih tahu? Tapi biar user tidak salah, kita biarkan agar tidak mengganggu, lebih baik tetap harus klik tombol.
+            // TAPI sesuai pengalaman, biarkan hanya tombol yg menutup supaya tidak salah kirim pesan.
+            // jadi tidak melakukan apa-apa.
+        }
+    });
+
+    // Handler untuk semua kartu harga dan tombol pilih paket
     const cards = document.querySelectorAll('.price-card');
     cards.forEach(card => {
-        // event click pada tombol select didalam kartu
+        // event pada tombol select
         const selectBtn = card.querySelector('.btn-select');
-        if (selectBtn) {
-            selectBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const duration = card.getAttribute('data-duration');
-                const price = parseInt(card.getAttribute('data-price'), 10);
-                if (duration && price) {
-                    sendWaOrder(duration, price);
-                } else {
-                    // fallback ambil dari teks jika tidak ada data attribute (tapi sudah ada)
-                    const durText = card.querySelector('.duration')?.innerText || "Paket";
-                    const priceText = card.querySelector('.price')?.innerText.replace(/[^0-9]/g, '') || "0";
-                    sendWaOrder(durText, parseInt(priceText,10));
-                }
-            });
-        }
-        // juga bisa klik area kartu (opsional)
-        card.addEventListener('click', (e) => {
-            // jika yang diklik adalah .btn-select atau didalam .btn-select jangan double trigger
-            if (e.target.closest('.btn-select')) return;
+        const getPackageData = () => {
             const duration = card.getAttribute('data-duration');
-            const price = parseInt(card.getAttribute('data-price'), 10);
-            if (duration && price) {
-                sendWaOrder(duration, price);
-            } else {
-                const durText = card.querySelector('.duration')?.innerText || "Paket";
+            let priceNum = parseInt(card.getAttribute('data-price'), 10);
+            if (isNaN(priceNum)) {
+                // fallback
                 const priceText = card.querySelector('.price')?.innerText.replace(/[^0-9]/g, '') || "0";
-                sendWaOrder(durText, parseInt(priceText,10));
+                priceNum = parseInt(priceText, 10);
+            }
+            return { duration, priceNum };
+        };
+
+        const handleSelect = (e) => {
+            if (e) e.stopPropagation();
+            const { duration, priceNum } = getPackageData();
+            if (duration && !isNaN(priceNum)) {
+                // Tampilkan modal QR CODE
+                showQrModal(duration, priceNum);
+            } else {
+                showToast("Gagal memuat detail paket");
+            }
+        };
+
+        if (selectBtn) {
+            selectBtn.addEventListener('click', handleSelect);
+        }
+        // klik area kartu juga bisa (kecuali tombol)
+        card.addEventListener('click', (e) => {
+            if (e.target.closest('.btn-select')) return;
+            const { duration, priceNum } = getPackageData();
+            if (duration && !isNaN(priceNum)) {
+                showQrModal(duration, priceNum);
             }
         });
     });
 
-    // tambahan efek hover pada contact-section
+    // Tambahan: jika user ingin langsung chat admin setelah modal, tombol sudah sesuai.
+    // Menambahkan efek hove contact item
     const contactItems = document.querySelectorAll('.contact-item');
     contactItems.forEach(item => {
         item.addEventListener('mouseenter', () => {
@@ -610,17 +688,16 @@
         });
     });
 
-    // validasi link grup jika di klik langsung bisa
-    const grupAnchor = document.getElementById('grupLink');
-    if (grupAnchor) {
-        grupAnchor.addEventListener('click', (e) => {
-            // sudah default, hanya tambahan tracking opsional
-            console.log("Membuka link grup whatsapp");
-        });
-    }
-    
-    // small additional: cegah default jika error
-    console.log("Sewa grup premium ready — animasi mulus");
+    // Tampilkan default QR image konsisten, pastikan gambar bisa diakses
+    // Jika terjadi error load gambar QR, fallback notif
+    qrImage.onerror = () => {
+        console.warn("Gagal memuat QR code, tapi link tersedia");
+        qrImage.alt = "QR Code Tersedia via Link";
+        // tetap tampilkan teks
+    };
+
+    // Juga bisa tambahkan panduan bahwa QR sudah tetap
+    console.log("Ready: QR code muncul saat pilih paket, lalu hubungi admin setelah transfer.");
 </script>
 </body>
 </html>
